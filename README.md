@@ -13,7 +13,7 @@ A standalone Flutter clock app covering world clock, stopwatch, timers, alarms, 
 | Android OS kernel | Kotlin | Only where Flutter can't reach: `AlarmManager`, receivers, ringing service, DND |
 | iOS / macOS (later) | Swift | AlarmKit / notifications |
 | Windows / Linux desktop (later) | Dart FFI, small Rust only if unavoidable | Tray app, toast/D-Bus, scheduler |
-| Your own OS (last) | Adapter in whatever your OS exposes | Same interfaces, zero changes above |
+| Krynara OS | Adapter in the OS | Same interfaces, zero changes above |
 
 ## Roadmap
 
@@ -25,4 +25,4 @@ A standalone Flutter clock app covering world clock, stopwatch, timers, alarms, 
 | 3 | Focus + bedtime UI wired to timer/alarm engines | none new |
 | 4 | iOS adapter (AlarmKit where available) | Swift |
 | 5 | Desktop targets — same app, new adapter + tray packaging ("embedding" = adding build targets) | small |
-| 6 | Own-OS adapter + embedder — only once your OS exposes app runtime + scheduling/notification APIs | your OS's stack |
+| 6 | Krynara-OS adapter + embedder — scheduling/notification APIs | OS's stack |
