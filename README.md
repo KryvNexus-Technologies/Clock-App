@@ -26,3 +26,46 @@ A standalone Flutter clock app covering world clock, stopwatch, timers, alarms, 
 | 4 | iOS adapter (AlarmKit where available) | Swift |
 | 5 | Desktop targets — same app, new adapter + tray packaging ("embedding" = adding build targets) | small |
 | 6 | Krynara-OS adapter + embedder — scheduling/notification APIs | OS's stack |
+
+## Status
+
+- **Phase 0 — done**: `packages/clock_core` pure Dart engine with models, `nextOccurrence`, countdown deadlines, stopwatch state, focus cycle + streak math, bedtime math, world-clock time zones, formatting helpers, and unit tests.
+- **Phase 1 — done**: `app/` Flutter app with world clock (DST-aware, add/remove cities), stopwatch (laps, reset), settings shell (theme, 12/24-hour, seconds) and persisted preferences. Focus/bedtime logic lives in `clock_core` with tests; their UI arrives in Phase 3.
+- **Next**: Phase 2 — Android native adapter (timer/alarm firing, permissions, ring UI, snooze, boot reschedule). Note that `app/android` and `app/ios` platform folders exist, but no native Kotlin/Swift code has been added yet.
+
+## Project layout
+
+```text
+packages/clock_core/   Pure Dart shared engine (no Flutter imports)
+  lib/src/models.dart           ClockTime, Alarm, weekday helpers
+  lib/src/next_occurrence.dart  nextOccurrence / nextTimeOfDay
+  lib/src/countdown_timer.dart  deadline-based countdown timer
+  lib/src/stopwatch_state.dart  timestamp-based stopwatch state
+  lib/src/focus_math.dart       FocusCycle and daily streaks
+  lib/src/bedtime_math.dart     BedtimeSchedule (wind-down, sleep, wake)
+  lib/src/world_clock.dart      city catalogue + DST-aware city times
+  lib/src/formatting.dart       12/24h, stopwatch and offset formatting
+  test/                         Unit tests
+
+app/                     Flutter app (Android, iOS, web targets generated)
+  lib/main.dart          Startup: init time zones, load prefs, run app
+  lib/app.dart           MaterialApp + light/dark themes
+  lib/state/             ChangeNotifier controllers (settings, saved cities)
+  lib/screens/           World clock, add city, stopwatch, settings, shell
+  test/                  Controller and widget tests
+```
+
+## Run and test
+
+```sh
+# Pure Dart engine
+cd packages/clock_core
+dart pub get
+dart test
+
+# Flutter app
+cd app
+flutter pub get
+flutter test
+flutter run -d chrome
+```

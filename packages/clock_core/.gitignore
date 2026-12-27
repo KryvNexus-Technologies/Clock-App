@@ -1,0 +1,5 @@
+# Dart package build artifacts
+.dart_tool/
+build/
+coverage/
+pubspec.lock
