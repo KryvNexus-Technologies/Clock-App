@@ -3,29 +3,6 @@
 A cross-platform, offline-only clock app covering world clock, alarms, timers,
 stopwatch, focus sessions and bedtime.
 
-All UI and shared clock logic are written in Dart / Flutter and reused across
-platforms. Thin native adapters handle only what Flutter cannot reach — alarm
-scheduling, background ringing and notifications. There is no backend, account,
-sync or analytics: everything stays on the device.
-
-Built mobile-first: Android, then iOS, desktop and Krynara OS behind the same
-interfaces.
-
-## Contents
-
-- [Features](#features)
-- [Roadmap](#roadmap)
-- [Status](#status)
-- [Architecture](#architecture)
-- [Project layout](#project-layout)
-- [Requirements](#requirements)
-- [Getting started](#getting-started)
-- [Testing](#testing)
-- [Local storage](#local-storage)
-- [Design notes](#design-notes)
-- [Contributing](#contributing)
-- [License](#license)
-
 ## Features
 
 | Area | What works today |
@@ -56,25 +33,6 @@ native step (Phase 2).
 | 5 | Desktop targets — same app, new adapter + tray packaging ("embedding" = adding build targets) | small |
 | 6 | Krynara-OS adapter + embedder — scheduling/notification APIs | OS's stack |
 
-## Status
-
-- **Phase 0 — done**: `packages/clock_core` pure Dart engine with models,
-  `nextOccurrence`, countdown deadlines, stopwatch state, focus cycle + streak
-  math, bedtime math, world-clock time zones, formatting helpers, and unit
-  tests.
-- **Phase 1 — done**: `app/` Flutter app with world clock (DST-aware,
-  add/remove cities), stopwatch (laps, reset), settings shell (theme, 12/24-hour,
-  seconds) and persisted preferences. Focus/bedtime logic lives in `clock_core`
-  with tests; their UI arrives in Phase 3.
-- **Phase 2 — in progress**:
-  - Done (Dart side): `ClockPlatform` contract + foreground
-    `InProcessClockPlatform` fallback; persisted alarms with `nextOccurrence`
-    scheduling, snooze and dismiss; countdown timer controller; Alarm and Timer
-    screens; full-screen ringing overlay.
-  - Next: Android Kotlin adapter implementing `ClockPlatform` (exact alarms,
-    permissions, ringing foreground service, boot reschedule). `app/android`
-    and `app/ios` platform folders exist, but no native Kotlin/Swift code has
-    been added yet.
 
 ## Architecture
 
@@ -105,30 +63,6 @@ Key ideas:
 - **Controllers**: `ChangeNotifier` controllers own settings, saved cities,
   alarms and the timer, persist to `SharedPreferences`, and expose state to
   screens through `ListenableBuilder`.
-
-## Project layout
-
-```text
-packages/clock_core/             Pure Dart shared engine (no Flutter imports)
-  lib/src/models.dart            ClockTime, Alarm, weekday helpers
-  lib/src/next_occurrence.dart   nextOccurrence / nextTimeOfDay
-  lib/src/countdown_timer.dart   deadline-based countdown timer
-  lib/src/stopwatch_state.dart   timestamp-based stopwatch state
-  lib/src/focus_math.dart        FocusCycle and daily streaks
-  lib/src/bedtime_math.dart      BedtimeSchedule (wind-down, sleep, wake)
-  lib/src/world_clock.dart       city catalogue + DST-aware city times
-  lib/src/formatting.dart        12/24h, countdown, stopwatch and offset formatting
-  test/                          Unit tests
-
-app/                             Flutter app (Android, iOS, web targets generated)
-  lib/main.dart                  Startup: init time zones, load prefs, wire controllers
-  lib/app.dart                   MaterialApp + light/dark themes
-  lib/platform/                  ClockPlatform contract + in-process Dart fallback
-  lib/state/                     ChangeNotifier controllers (settings, cities, alarms, timer)
-  lib/screens/                   World clock, add city, alarm, timer, stopwatch, settings,
-                                 ringing overlay, bottom-nav shell
-  test/                          Controller, platform and widget tests
-```
 
 ## Requirements
 
@@ -214,18 +148,3 @@ the whole list.
   occurrence.
 - **Offline only**: no network calls, accounts, sync or analytics are part of
   the design. Future features should preserve that.
-
-## Contributing
-
-- Keep `packages/clock_core` free of Flutter imports.
-- Put reusable time logic in `clock_core` with unit tests, and keep platform
-  code behind `ClockPlatform`.
-- Before opening a PR / committing, run `dart analyze && dart test` in
-  `packages/clock_core` and `flutter analyze && flutter test` in `app`.
-- Follow the existing formatting and lint rules (`flutter_lints` for the app,
-  `lints` for `clock_core`).
-
-## License
-
-No license has been chosen for this project yet. Add a `LICENSE` file before
-distributing or accepting external contributions.
