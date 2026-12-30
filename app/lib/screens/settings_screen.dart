@@ -70,7 +70,7 @@ class SettingsScreen extends StatelessWidget {
                 leading: const Icon(Icons.info_outline),
                 title: const Text('krynara clock'),
                 subtitle: Text(
-                  'Version 0.1.0 · Phase 1',
+                  'Version 0.1.0 · Phase 2',
                   style: theme.textTheme.bodySmall,
                 ),
               ),

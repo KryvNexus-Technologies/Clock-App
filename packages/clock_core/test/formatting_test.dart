@@ -89,6 +89,29 @@ void main() {
     });
   });
 
+  group('formatCountdown', () {
+    test('shows MM:SS under an hour', () {
+      expect(formatCountdown(Duration.zero), '00:00');
+      expect(formatCountdown(const Duration(minutes: 1, seconds: 5)), '01:05');
+      expect(formatCountdown(const Duration(minutes: 59, seconds: 59)), '59:59');
+    });
+
+    test('adds an hours field at one hour', () {
+      expect(formatCountdown(const Duration(hours: 1)), '1:00:00');
+      expect(
+        formatCountdown(const Duration(hours: 1, minutes: 2, seconds: 3)),
+        '1:02:03',
+      );
+      expect(formatCountdown(const Duration(hours: 10, seconds: 9)), '10:00:09');
+    });
+
+    test('rounds partial seconds up and clamps negatives', () {
+      expect(formatCountdown(const Duration(milliseconds: 1)), '00:01');
+      expect(formatCountdown(const Duration(milliseconds: 1500)), '00:02');
+      expect(formatCountdown(const Duration(seconds: -5)), '00:00');
+    });
+  });
+
   group('formatDayOffset', () {
     test('labels today, tomorrow and yesterday', () {
       expect(formatDayOffset(0), 'Today');

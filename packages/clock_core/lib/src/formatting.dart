@@ -55,6 +55,24 @@ String formatStopwatchTime(Duration elapsed) {
   return '$mm:$ss.$cs';
 }
 
+/// Formats a countdown [remaining] as `MM:SS` under one hour, or `H:MM:SS`.
+///
+/// Partial seconds round up so a running timer shows `01:00` until a full
+/// second has elapsed, and negative durations clamp to `00:00`.
+String formatCountdown(Duration remaining) {
+  final totalSeconds = remaining.isNegative
+      ? 0
+      : (remaining.inMilliseconds + 999) ~/ 1000;
+  final seconds = (totalSeconds % 60).toString().padLeft(2, '0');
+  final totalMinutes = totalSeconds ~/ 60;
+  if (totalMinutes >= 60) {
+    final hours = totalMinutes ~/ 60;
+    final minutes = (totalMinutes % 60).toString().padLeft(2, '0');
+    return '$hours:$minutes:$seconds';
+  }
+  return '${totalMinutes.toString().padLeft(2, '0')}:$seconds';
+}
+
 /// Short label describing a city's calendar day relative to local today.
 String formatDayOffset(int dayOffset) {
   return switch (dayOffset) {
